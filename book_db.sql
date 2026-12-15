@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS books ( id BIGINT AUTO_INCREMENT PRIMARY KEY, title V
 CREATE TABLE IF NOT EXISTS books_authors ( book_id BIGINT NOT NULL, author_id BIGINT NOT NULL, PRIMARY KEY (book_id, author_id), CONSTRAINT fk_ba_book FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE, CONSTRAINT fk_ba_author FOREIGN KEY (author_id) REFERENCES authors(id) ON DELETE CASCADE );
 INSERT INTO publishers (name, created_at, updated_at) VALUES ('Penguin Random House', NOW(), NOW());
 INSERT INTO authors (name, biography, created_at, updated_at) VALUES ('George Orwell', NULL, NOW(), NOW()), ('Aldous Huxley', NULL, NOW(), NOW());
-INSERT INTO books (title, isbn, publisher_id, created_at, updated_at) VALUES ('1984','9780451524935', 1, NOW(), NOW()); 
+INSERT INTO books (title, isbn, publisher_id, created_at, updated_at) VALUES ('1984','9780451524935', 1, NOW(), NOW());
 INSERT INTO books_authors (book_id, author_id) VALUES (1, 1);
 CREATE USER IF NOT EXISTS 'bookapp'@'localhost' IDENTIFIED BY 'bookapp'; GRANT ALL PRIVILEGES ON books_demo.* TO 'bookapp'@'localhost'; FLUSH PRIVILEGES;
 SELECT * FROM books;
