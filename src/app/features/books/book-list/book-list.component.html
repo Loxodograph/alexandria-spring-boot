@@ -1,0 +1,29 @@
+<h1>Books</h1>
+
+<app-book-form [publishers]="publishers" [authors]="authors" (save)="onAddBook($event)"></app-book-form>
+
+<table class="entity-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>ISBN</th>
+      <th>Publisher</th>
+      <th>Authors</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (book of books; track book.id) {
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.isbn }}</td>
+        <td>{{ book.publisher?.name || '—' }}</td>
+        <td>{{ authorNames(book) }}</td>
+        <td><button (click)="onDeleteBook(book.id)">Delete</button></td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5">No books yet.</td></tr>
+    }
+  </tbody>
+</table>
+
