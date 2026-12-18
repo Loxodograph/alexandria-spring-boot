@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.data.annotation.Id;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -21,10 +20,11 @@ import java.util.Set;
 @Table(name = "publishers")
 public class Publisher {
   @Id
-  @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
-  private long id;
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name="id")
+  private Long id;
 
-  @Column(name = "name", nullable = false)
+  @Column(name = "name")
   private String name;
 
   @CreationTimestamp
@@ -35,7 +35,7 @@ public class Publisher {
   @Column(name = "updatedAt")
   private LocalDateTime updatedAt;
 
-  @OneToMany(mappedBy = "publisher", cascade = CascadeType.ALL, orphanRemoval = true)
+  @OneToMany(mappedBy = "publisher")
   private Set<Book> books = new HashSet<>();
 
 
