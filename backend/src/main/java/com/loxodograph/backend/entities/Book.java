@@ -10,6 +10,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -28,6 +30,16 @@ public class Book {
 
   @Column(name="isbn")
   private String isbn;
+
+  @ManyToOne
+  @JoinColumn(name = "publisher_id")
+  private Publisher publisher;
+
+  @ManyToMany
+  @JoinTable(name = "book_authors",
+    joinColumns = @JoinColumn(name = "book_id"),
+    inverseJoinColumns = @JoinColumn(name = "author_id"))
+  private Set<Author> authors = new HashSet<>();
 
   @CreationTimestamp
   @Column(name="created_at")
