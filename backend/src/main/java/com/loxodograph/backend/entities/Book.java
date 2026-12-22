@@ -36,7 +36,7 @@ public class Book {
   private Publisher publisher;
 
   @ManyToMany
-  @JoinTable(name = "book_authors",
+  @JoinTable(name = "books_authors",
     joinColumns = @JoinColumn(name = "book_id"),
     inverseJoinColumns = @JoinColumn(name = "author_id"))
   private Set<Author> authors = new HashSet<>();

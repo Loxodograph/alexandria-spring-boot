@@ -1,5 +1,6 @@
 package com.loxodograph.backend.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -36,6 +37,7 @@ public class Publisher {
   private LocalDateTime updatedAt;
 
   @OneToMany(mappedBy = "publisher")
+  @JsonIgnore
   private Set<Book> books = new HashSet<>();
 
 
