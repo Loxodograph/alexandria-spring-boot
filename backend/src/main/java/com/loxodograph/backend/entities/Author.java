@@ -1,6 +1,7 @@
 package com.loxodograph.backend.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -31,6 +32,7 @@ public class Author {
   @Column(name="biography")
   private String biography;
 
+  @JsonIgnore
   @ManyToMany(mappedBy = "authors")
   private Set<Book> books = new HashSet<>();
 
